@@ -1,0 +1,8 @@
+source_status,standard_status
+complete,completed
+completed,completed
+shipped,shipped
+processing,processing
+cancelled,cancelled
+pending,pending
+refunded,refunded
