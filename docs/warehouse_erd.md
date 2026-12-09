@@ -1,162 +1,142 @@
-\# Warehouse Entity Relationship Diagram
-
-
+﻿# Warehouse Entity Relationship Diagram
 
 ```mermaid
 
 erDiagram
 
-&#x20;   DIM\_CUSTOMER ||--o{ FACT\_ORDER\_ITEMS : places
+    DIM_CUSTOMER ||--o{ FACT_ORDER_ITEMS : places
 
-&#x20;   DIM\_PRODUCT ||--o{ FACT\_ORDER\_ITEMS : contains
+    DIM_PRODUCT ||--o{ FACT_ORDER_ITEMS : contains
 
-&#x20;   DIM\_DATE ||--o{ FACT\_ORDER\_ITEMS : records
+    DIM_DATE ||--o{ FACT_ORDER_ITEMS : records
 
-&#x20;   DIM\_CUSTOMER ||--o{ FACT\_PAYMENTS : makes
+    DIM_CUSTOMER ||--o{ FACT_PAYMENTS : makes
 
-&#x20;   DIM\_DATE ||--o{ FACT\_PAYMENTS : records
+    DIM_DATE ||--o{ FACT_PAYMENTS : records
 
+    DIM_CUSTOMER {
 
+        text customer_key PK
 
-&#x20;   DIM\_CUSTOMER {
+        bigint customer_id
 
-&#x20;       text customer\_key PK
+        text first_name
 
-&#x20;       bigint customer\_id
+        text last_name
 
-&#x20;       text first\_name
+        text customer_name
 
-&#x20;       text last\_name
+        text email
 
-&#x20;       text customer\_name
+        date signup_date
 
-&#x20;       text email
+        boolean is_active
 
-&#x20;       date signup\_date
+    }
 
-&#x20;       boolean is\_active
+    DIM_PRODUCT {
 
-&#x20;   }
+        text product_key PK
 
+        bigint product_id
 
+        text sku
 
-&#x20;   DIM\_PRODUCT {
+        text product_name
 
-&#x20;       text product\_key PK
+        text category_name
 
-&#x20;       bigint product\_id
+        numeric unit_price
 
-&#x20;       text sku
+        numeric cost_price
 
-&#x20;       text product\_name
+        boolean is_active
 
-&#x20;       text category\_name
+    }
 
-&#x20;       numeric unit\_price
+    DIM_DATE {
 
-&#x20;       numeric cost\_price
+        integer date_key PK
 
-&#x20;       boolean is\_active
+        date date_day
 
-&#x20;   }
+        integer year
 
+        integer quarter
 
+        integer month
 
-&#x20;   DIM\_DATE {
+        text month_name
 
-&#x20;       integer date\_key PK
+        integer day
 
-&#x20;       date date\_day
+        text day_name
 
-&#x20;       integer year
+    }
 
-&#x20;       integer quarter
+    FACT_ORDER_ITEMS {
 
-&#x20;       integer month
+        bigint order_item_id PK
 
-&#x20;       text month\_name
+        bigint order_id
 
-&#x20;       integer day
+        text customer_key FK
 
-&#x20;       text day\_name
+        text product_key FK
 
-&#x20;   }
+        integer date_key FK
 
+        text order_status
 
+        integer quantity
 
-&#x20;   FACT\_ORDER\_ITEMS {
+        numeric unit_price
 
-&#x20;       bigint order\_item\_id PK
+        numeric discount_pct
 
-&#x20;       bigint order\_id
+        numeric gross_sales
 
-&#x20;       text customer\_key FK
+        numeric discount_amount
 
-&#x20;       text product\_key FK
+        numeric net_sales
 
-&#x20;       integer date\_key FK
+        timestamptz updated_at
 
-&#x20;       text order\_status
+    }
 
-&#x20;       integer quantity
+    FACT_PAYMENTS {
 
-&#x20;       numeric unit\_price
+        bigint payment_id PK
 
-&#x20;       numeric discount\_pct
+        bigint order_id
 
-&#x20;       numeric gross\_sales
+        text customer_key FK
 
-&#x20;       numeric discount\_amount
+        integer date_key FK
 
-&#x20;       numeric net\_sales
+        text payment_method
 
-&#x20;       timestamptz updated\_at
+        text payment_status
 
-&#x20;   }
+        numeric amount
 
+        timestamptz paid_at
 
+        timestamptz updated_at
 
-&#x20;   FACT\_PAYMENTS {
+        integer is_successful
 
-&#x20;       bigint payment\_id PK
-
-&#x20;       bigint order\_id
-
-&#x20;       text customer\_key FK
-
-&#x20;       integer date\_key FK
-
-&#x20;       text payment\_method
-
-&#x20;       text payment\_status
-
-&#x20;       numeric amount
-
-&#x20;       timestamptz paid\_at
-
-&#x20;       timestamptz updated\_at
-
-&#x20;       integer is\_successful
-
-&#x20;   }
+    }
 
 ```
 
+## Grain
 
+Each row in fact_order_items represents one order item,
 
-\## Grain
+while each row in fact_payments represents one payment attempt.
 
-
-
-Each row in fact\_order\_items represents one order item,
-
-while each row in fact\_payments represents one payment attempt.
-
-
-
-\## Design Decision
-
-
+## Design Decision
 
 Sales and payments are stored in separate fact tables because
 
@@ -164,13 +144,9 @@ an order may have multiple payment attempts. This prevents
 
 double counting revenue when analysing payment records.
 
-
-
 Customer and product dimensions use MD5-generated surrogate
 
 keys, while the date dimension uses an integer date key.
-
-
 
 The dimensions retain current attributes rather than historical
 
