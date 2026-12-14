@@ -1,5 +1,15 @@
 ﻿# Online Retail Data Platform
 
+## Group 21 — Project Members
+
+| Name | Email | GitHub |
+|---|---|---|
+| Adedeji Boluwatife Victoria | boluwatifevictoria02@gmail.com | [boluwatifeadedeji](https://github.com/boluwatifeadedeji) |
+| Sahr Edward James | sezojames@gmail.com | [Sezo-code](https://github.com/Sezo-code) |
+| Chikere Esther Mmesoma | chikereesther798@gmail.com | [Teddi-dotcom](https://github.com/Teddi-dotcom) |
+
+
+
 ## 1. Project Overview
 
 This project implements an end-to-end data engineering pipeline
