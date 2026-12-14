@@ -705,6 +705,19 @@ data ingestion, dimensional modelling, data validation
 
 and business analytics.
 
+## Fresh Clone Verification
+
+The project repository was successfully cloned from GitHub into a separate local directory on December 14, 2026.
+
+The downloaded repository was inspected to confirm that the ingestion scripts, dbt project, SQL files, documentation, dependency requirements and environment configuration template were available.
+
+Sensitive configuration files and the virtual environment were correctly excluded from the cloned repository.
+
+![Fresh Clone Verification](docs/Fresh_clone_test.png)
+
+The repository cloning and file verification were successful. Full pipeline execution in the newly cloned environment was not performed.
+
+
 ## Reference
 
 [DSA Online Retail Data Platform Capstone Guide](https://github.com/Ayooluwa29/dsa_DE_capstone_project/blob/main/Guide.md)
